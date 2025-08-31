@@ -1,0 +1,34 @@
+[property]
+gie-unique-id=2
+gpu-id=0
+
+# secondary on faces from PGIE
+process-mode=2
+operate-on-gie-id=1
+operate-on-class-ids=0
+
+# feature extractor
+network-type=100
+
+# ArcFace engine
+model-engine-file=/home/wasted_070821/AI_Models/ms1mv2_r50_fp16.plan
+batch-size=1
+network-mode=2
+
+# input
+infer-dims=3;112;112
+
+# preprocess (1/128, mean -1)
+net-scale-factor=0.0078125
+offsets=-1.0;-1.0;-1.0
+
+# give me raw tensor on objects
+output-tensor-meta=1
+
+# EXACT tensor name (no spaces):
+output-blob-names=683
+
+# sanity gate
+input-object-min-width=16
+input-object-min-height=16
+

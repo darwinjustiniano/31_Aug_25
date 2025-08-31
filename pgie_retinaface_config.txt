@@ -1,0 +1,35 @@
+# RetinaFace PGIE config (DeepStream)
+
+[property]
+gpu-id=0
+network-type=0
+num-detected-classes=1
+batch-size=1
+gie-unique-id=1
+interval=0
+
+# Engine + custom parser
+model-engine-file=/home/wasted_070821/18_aug_25/retinaface_resnet50_fp16.plan
+custom-lib-path=/home/wasted_070821/ds_retinaface/libnvdsinfer_custom_retinaface.so
+parse-bbox-func-name=NvDsInferParseCustomRetinaFace
+
+# FP16
+network-mode=2
+
+# Input / preprocess (matches engine)
+infer-dims=3;640;640
+model-color-format=1
+net-scale-factor=1.0
+offsets=104;117;123
+maintain-aspect-ratio=0
+symmetric-padding=1
+
+# Clustering / tensor export
+cluster-mode=4
+output-tensor-meta=1
+
+gie-unique-id=1
+[class-attrs-all]
+pre-cluster-threshold=0.6
+nms-iou-threshold=0.5
+topk=1000
